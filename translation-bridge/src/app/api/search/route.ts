@@ -16,8 +16,8 @@ export async function GET(request: Request) {
     where: {
       conversationId,
       OR: [
-        { originalText: { contains: query, mode: "insensitive" } },
-        { translatedText: { contains: query, mode: "insensitive" } },
+        { originalText: { contains: query } },
+        { translatedText: { contains: query } },
       ],
     },
     orderBy: { createdAt: "desc" },
